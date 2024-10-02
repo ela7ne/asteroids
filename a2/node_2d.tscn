@@ -1,3 +1,22 @@
-[gd_scene format=3 uid="uid://d2tccvqjq8757"]
+[gd_scene load_steps=4 format=3 uid="uid://d2tccvqjq8757"]
+
+[ext_resource type="Script" path="res://player.gd" id="1_3ply2"]
+[ext_resource type="Texture2D" uid="uid://bdilxn6k1lfli" path="res://PNG/Sprites/Ships/spaceShips_005.png" id="1_a5d61"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_wxpeh"]
+radius = 50.5043
 
 [node name="Node2D" type="Node2D"]
+
+[node name="Player" type="Node2D" parent="."]
+position = Vector2(572, 302)
+scale = Vector2(0.5, 0.5)
+script = ExtResource("1_3ply2")
+
+[node name="PlayerSprite" type="Sprite2D" parent="Player"]
+texture = ExtResource("1_a5d61")
+
+[node name="Area2D" type="Area2D" parent="Player/PlayerSprite"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/PlayerSprite/Area2D"]
+shape = SubResource("CircleShape2D_wxpeh")
