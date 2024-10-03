@@ -1,0 +1,39 @@
+[gd_scene load_steps=5 format=3 uid="uid://dr7f05ojiubs0"]
+
+[ext_resource type="Script" path="res://player.gd" id="1_y4ngo"]
+[ext_resource type="Texture2D" uid="uid://bgctuf4wvpy0h" path="res://PNG/Sprites/Ships/spaceShips_003.png" id="2_fax0t"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_wxpeh"]
+radius = 50.5043
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_nm8bb"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(8, 1, 1)
+direction = Vector3(0, 1, 0)
+spread = 5.0
+initial_velocity_min = 185.66
+initial_velocity_max = 474.75
+gravity = Vector3(0, 0, 0)
+hue_variation_min = -1.0
+hue_variation_max = 1.0
+
+[node name="Player" type="CharacterBody2D"]
+z_index = 1
+z_as_relative = false
+position = Vector2(640, 340)
+up_direction = Vector2(-1, 0)
+script = ExtResource("1_y4ngo")
+
+[node name="PlayerSprite" type="Sprite2D" parent="."]
+rotation = 3.14159
+texture = ExtResource("2_fax0t")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_wxpeh")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="."]
+position = Vector2(1, 47)
+amount = 30
+process_material = SubResource("ParticleProcessMaterial_nm8bb")
+trail_lifetime = 0.57

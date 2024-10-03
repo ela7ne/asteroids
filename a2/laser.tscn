@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://bu3y7p1lt5whc"]
+
+[ext_resource type="Script" path="res://laser.gd" id="1_grhvr"]
+[ext_resource type="Texture2D" uid="uid://cnoopmklqow23" path="res://PNG/Default/effect_purple.png" id="2_tqqju"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_70fx1"]
+size = Vector2(16, 45)
+
+[node name="Laser" type="Area2D"]
+script = ExtResource("1_grhvr")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -57)
+scale = Vector2(0.5, 0.703)
+texture = ExtResource("2_tqqju")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+top_level = true
+position = Vector2(0, -56.5)
+shape = SubResource("RectangleShape2D_70fx1")
