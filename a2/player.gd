@@ -1,27 +1,22 @@
-extends Node2D
+extends CharacterBody2D
 class_name Player
 
-@export var speed := 100
-@export var rotation_speed = 1.5
-var velocity = Vector2.ZERO
+@export var speed := 300
+@export var rotation_speed = 3
+var rotation_dir = 0
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass
+@onready var screen_size = get_viewport_rect().size
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta):
-	if Input.is_action_just_pressed("ui_left"):
-		rotation -= rotation_speed * delta
-	if Input.is_action_just_pressed("ui_right"):
-		rotation += rotation_speed * delta
-		
-	if Input.is_action_just_pressed("ui_up"):
-		velocity = Vector2(speed * delta, 0).rotated(rotation)
-	else:
-		velocity = Vector2.ZERO
-		
-	position += velocity
+func get_input():
+	rotation_dir = Input.get_axis("left", "right")
+	velocity = transform.x * Input.get_axis("down", "up") * speed
 
 func _physics_process(delta):
-	pass 
+	get_input()
+	move_and_slide()
+	rotation += rotation_dir * rotation_speed * delta
+	screen_wrap()
+	
+func screen_wrap():
+	position.x = wrapf(position.x, 0, screen_size.x)
+	position.y = wrapf(position.y, 0, screen_size.y)

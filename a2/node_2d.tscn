@@ -8,15 +8,15 @@ radius = 50.5043
 
 [node name="Node2D" type="Node2D"]
 
-[node name="Player" type="Node2D" parent="."]
+[node name="Player" type="CharacterBody2D" parent="."]
 position = Vector2(572, 302)
 scale = Vector2(0.5, 0.5)
+up_direction = Vector2(-1, 0)
 script = ExtResource("1_3ply2")
 
 [node name="PlayerSprite" type="Sprite2D" parent="Player"]
+rotation = 1.5708
 texture = ExtResource("1_a5d61")
 
-[node name="Area2D" type="Area2D" parent="Player/PlayerSprite"]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/PlayerSprite/Area2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
 shape = SubResource("CircleShape2D_wxpeh")
