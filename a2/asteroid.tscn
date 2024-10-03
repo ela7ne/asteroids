@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://b80gg2cvj2t4v"]
+
+[ext_resource type="Script" path="res://asteroid.gd" id="1_fuytu"]
+[ext_resource type="Texture2D" uid="uid://crsx1m34kyblb" path="res://PNG/Sprites/Meteors/spaceMeteors_004.png" id="2_4euat"]
+[ext_resource type="Shape2D" uid="uid://bnlwtrncp05tj" path="res://resources/large_ast.tres" id="3_dduno"]
+
+[node name="Asteroid" type="Area2D"]
+collision_layer = 4
+collision_mask = 11
+script = ExtResource("1_fuytu")
+size = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(4.76837e-07, 1.19209e-07)
+scale = Vector2(0.960938, 0.897461)
+texture = ExtResource("2_4euat")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = ExtResource("3_dduno")
