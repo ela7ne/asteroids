@@ -1,7 +1,8 @@
-[gd_scene load_steps=5 format=3 uid="uid://dr7f05ojiubs0"]
+[gd_scene load_steps=6 format=3 uid="uid://dr7f05ojiubs0"]
 
 [ext_resource type="Script" path="res://player.gd" id="1_y4ngo"]
 [ext_resource type="Texture2D" uid="uid://bgctuf4wvpy0h" path="res://PNG/Sprites/Ships/spaceShips_003.png" id="2_fax0t"]
+[ext_resource type="AudioStream" uid="uid://byl540n2u7rly" path="res://42109__marcuslee__laser-wrath-7.wav" id="3_tc372"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_wxpeh"]
 radius = 50.5043
@@ -37,3 +38,7 @@ position = Vector2(1, 47)
 amount = 30
 process_material = SubResource("ParticleProcessMaterial_nm8bb")
 trail_lifetime = 0.57
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_tc372")
+volume_db = 2.0

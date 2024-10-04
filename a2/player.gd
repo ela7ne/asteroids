@@ -31,12 +31,15 @@ func fire_bullet():
 func _process(delta: float) -> void:
 	if Input.is_key_pressed(KEY_SPACE) and laser_cd_left <= 0:
 		fire_bullet()
-		laser_cd_left = laser_cd
 		
+		laser_cd_left = laser_cd
 		velocity -= transform.x.normalized() * recoil_force
 		
 	if laser_cd_left > 0:
 		laser_cd_left -= delta
+	
+	if Input.is_key_pressed(KEY_SPACE):
+		$AudioStreamPlayer2D.play()
 
 func screen_wrap():
 	position.x = wrapf(position.x, 0, screen_size.x)

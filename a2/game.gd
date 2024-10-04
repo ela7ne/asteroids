@@ -10,10 +10,6 @@ func _ready():
 	asteroids = $Asteroids
 	asteroids.connect("exploded", asteroid_explode)
 
-func play_laser_shot(laser):
-	
-	lasers.add_child(laser)
-
 
 func asteroid_explode(pos, size):
 	for i in range(2):
