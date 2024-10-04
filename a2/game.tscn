@@ -1,9 +1,10 @@
-[gd_scene load_steps=5 format=3 uid="uid://bqmi8bnukcy53"]
+[gd_scene load_steps=6 format=3 uid="uid://bqmi8bnukcy53"]
 
 [ext_resource type="PackedScene" uid="uid://dr7f05ojiubs0" path="res://spaceship.tscn" id="1_3omjv"]
 [ext_resource type="Script" path="res://game.gd" id="1_yqacd"]
 [ext_resource type="PackedScene" uid="uid://b80gg2cvj2t4v" path="res://asteroid.tscn" id="2_4te4s"]
 [ext_resource type="PackedScene" uid="uid://bsvbkcp4ya14" path="res://hud.tscn" id="2_bcaml"]
+[ext_resource type="PackedScene" uid="uid://dqrabnly2c35t" path="res://background.tscn" id="6_x1jrp"]
 
 [node name="Game" type="Node2D"]
 z_as_relative = false
@@ -21,7 +22,7 @@ up_direction = Vector2(0, -1)
 [node name="Asteroids" type="Node" parent="."]
 
 [node name="Asteroid4" parent="Asteroids" instance=ExtResource("2_4te4s")]
-position = Vector2(326, 295)
+position = Vector2(241, 470)
 rotation = -3.14159
 scale = Vector2(0.6, 0.6)
 
@@ -34,8 +35,14 @@ scale = Vector2(0.6, 0.6)
 position = Vector2(727, 279)
 rotation = -3.14159
 scale = Vector2(0.6, 0.6)
+size = 2
 
 [node name="Asteroid" parent="Asteroids" instance=ExtResource("2_4te4s")]
 position = Vector2(514, 74)
 rotation = -3.14159
 scale = Vector2(0.6, 0.6)
+size = 1
+
+[node name="background" parent="." instance=ExtResource("6_x1jrp")]
+show_behind_parent = true
+collision_layer = 128

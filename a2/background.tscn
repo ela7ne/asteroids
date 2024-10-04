@@ -1,0 +1,35 @@
+[gd_scene load_steps=6 format=3 uid="uid://dqrabnly2c35t"]
+
+[ext_resource type="Texture2D" uid="uid://b8xd8opsfqh1l" path="res://PNG/layers/parallax-space-backgound.png" id="1_sbpo7"]
+[ext_resource type="Texture2D" uid="uid://cdlrdmygwn37u" path="res://PNG/layers/parallax-space-big-planet.png" id="2_1rol5"]
+[ext_resource type="Texture2D" uid="uid://b80vk1kqbivmd" path="res://PNG/layers/parallax-space-stars.png" id="3_1jcsl"]
+[ext_resource type="Texture2D" uid="uid://bsde8c82iwb4w" path="res://PNG/layers/parallax-space-far-planets.png" id="4_dil2i"]
+[ext_resource type="Texture2D" uid="uid://c8e66p87bc0bt" path="res://PNG/layers/parallax-space-ring-planet.png" id="5_i8m5x"]
+
+[node name="background" type="StaticBody2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(646, 368)
+scale = Vector2(4.72059, 4.5)
+texture = ExtResource("1_sbpo7")
+
+[node name="Sprite2D" type="Sprite2D" parent="Sprite2D"]
+light_mask = 32
+position = Vector2(61.8567, 5.77778)
+scale = Vector2(1.23234, 1.21568)
+texture = ExtResource("2_1rol5")
+
+[node name="Sprite2D2" type="Sprite2D" parent="."]
+position = Vector2(642, 356)
+scale = Vector2(4.63235, 4.5)
+texture = ExtResource("3_1jcsl")
+
+[node name="Sprite2D3" type="Sprite2D" parent="."]
+position = Vector2(658.5, 345)
+scale = Vector2(4.76838, 4.3125)
+texture = ExtResource("4_dil2i")
+
+[node name="Sprite2D4" type="Sprite2D" parent="."]
+position = Vector2(591.891, 419)
+scale = Vector2(4.59252, 4.9913)
+texture = ExtResource("5_i8m5x")
