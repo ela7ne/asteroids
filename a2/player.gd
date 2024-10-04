@@ -25,7 +25,8 @@ func fire_bullet():
 	var bullet : Node = bulletPacked.instantiate()
 	add_sibling(bullet)
 	bullet.global_position = global_position
-	bullet.global_rotation = global_rotation - PI /2 
+	bullet.global_rotation = global_rotation
+	
 
 func _process(delta: float) -> void:
 	if Input.is_key_pressed(KEY_SPACE) and laser_cd_left <= 0:

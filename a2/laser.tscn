@@ -6,7 +6,7 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_70fx1"]
 size = Vector2(16, 45)
 
-[node name="Laser" type="Area2D"]
+[node name="Laser" type="CharacterBody2D"]
 script = ExtResource("1_grhvr")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
