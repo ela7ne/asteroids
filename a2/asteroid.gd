@@ -49,5 +49,5 @@ func explode():
 	emit_signal("exploded", global_position, size)
 	queue_free()
 
-func _area_entered(area : Area2D) -> void:
+func _area_entered():
 	queue_free()

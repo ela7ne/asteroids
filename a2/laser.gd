@@ -1,8 +1,6 @@
 extends CharacterBody2D
 class_name Laser
 
-signal laser_shot(laser)
-
 @export var speed := 300 
 var move_vector := Vector2(0,-1)
 var lifetime = 1

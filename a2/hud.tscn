@@ -1,7 +1,18 @@
-[gd_scene format=3 uid="uid://bsvbkcp4ya14"]
+[gd_scene load_steps=2 format=3 uid="uid://bsvbkcp4ya14"]
+
+[ext_resource type="Script" path="res://hud.gd" id="1_j3qb2"]
 
 [node name="HUD" type="Control"]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
+script = ExtResource("1_j3qb2")
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = 1096.0
+offset_top = 8.0
+offset_right = 1273.0
+offset_bottom = 31.0
+text = "elaine nguyen / rbo748"
