@@ -1,11 +1,11 @@
-extends Control
+class_name UI extends Control
 
+@onready var lives = $Lives
+var life_scene = preload("res://life.tscn")
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func init_lives(amount):
+	for ul in lives.get_children():
+		ul.queue_free()
+	for i in amount:
+		var ul = life_scene.instantiate()
+		lives.add_child(ul)

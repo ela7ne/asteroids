@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://b4gk4qnwb2wqa"]
+
+[ext_resource type="Texture2D" uid="uid://bgctuf4wvpy0h" path="res://PNG/Sprites/Ships/spaceShips_003.png" id="1_kh0yp"]
+
+[node name="Life" type="TextureRect"]
+offset_left = 19.0
+offset_top = 15.0
+offset_right = 119.0
+offset_bottom = 109.0
+texture = ExtResource("1_kh0yp")

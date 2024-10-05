@@ -1,14 +1,22 @@
 extends CharacterBody2D
 class_name Player
 
+signal died
+
 @export var speed := 300
 @export var rotation_speed = 3
 @export var laser_cd := 15
 @export var recoil_force := 20
+
 var laser_cd_left := 1
-const bulletPacked : PackedScene = preload("res://laser.tscn")
 var rotation_dir = 0
+var alive := true
+
+const bulletPacked : PackedScene = preload("res://laser.tscn")
+
+
 @onready var screen_size = get_viewport_rect().size
+@onready var sprite = $PlayerSprite
 
 func get_input():
 	rotation_dir = Input.get_axis("left", "right")
@@ -40,6 +48,22 @@ func _process(delta: float) -> void:
 	
 	if Input.is_key_pressed(KEY_SPACE):
 		$LaserSound.play()
+	
+func die():
+	if alive == true:
+		alive = false
+		emit_signal("died")
+		sprite.visible = false
+		process_mode = Node.PROCESS_MODE_DISABLED
+		
+func respawn(pos):
+	if alive == false:
+		alive = true
+		global_position = pos
+		velocity = Vector2.ZERO
+		sprite.visible = true
+		process_mode = Node.PROCESS_MODE_INHERIT
+		
 
 func screen_wrap():
 	position.x = wrapf(position.x, 0, screen_size.x)

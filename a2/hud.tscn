@@ -1,6 +1,7 @@
-[gd_scene load_steps=2 format=3 uid="uid://bsvbkcp4ya14"]
+[gd_scene load_steps=3 format=3 uid="uid://bsvbkcp4ya14"]
 
 [ext_resource type="Script" path="res://hud.gd" id="1_j3qb2"]
+[ext_resource type="PackedScene" uid="uid://b4gk4qnwb2wqa" path="res://life.tscn" id="2_ubeyl"]
 
 [node name="HUD" type="Control"]
 layout_mode = 3
@@ -16,3 +17,19 @@ offset_top = 8.0
 offset_right = 1273.0
 offset_bottom = 31.0
 text = "elaine nguyen / rbo748"
+
+[node name="Lives" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 21.0
+offset_top = 20.0
+offset_right = 61.0
+offset_bottom = 60.0
+
+[node name="Life" parent="Lives" instance=ExtResource("2_ubeyl")]
+layout_mode = 2
+
+[node name="Life2" parent="Lives" instance=ExtResource("2_ubeyl")]
+layout_mode = 2
+
+[node name="Life3" parent="Lives" instance=ExtResource("2_ubeyl")]
+layout_mode = 2

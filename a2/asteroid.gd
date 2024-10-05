@@ -46,3 +46,9 @@ func _physics_process(delta: float) -> void:
 func explode():
 	emit_signal("exploded", global_position, size)
 	queue_free()
+
+
+func _on_body_entered(body: Node2D) -> void:
+	if body is Player:
+		var player = body
+		player.die()
