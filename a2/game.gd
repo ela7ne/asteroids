@@ -43,7 +43,10 @@ func _on_player_died():
 	lives -= 1
 	player.global_position = player_spawn_pos.global_position
 	if lives <= 0:
+		await get_tree().create_timer(1).timeout
 		get_tree().reload_current_scene()
 	else:
-		await get_tree().create_timer(1).timeout
+		await get_tree().create_timer(2).timeout
 		player.respawn(player_spawn_pos.global_position)
+
+	
