@@ -12,17 +12,15 @@ enum AsteroidSize{Larger, Large, Small}
 
 
 func _ready():
-	connect("area_entered", _area_entered)
-	
 	rotation = randf_range(0,2*PI)
 	
 	match size:
 		AsteroidSize.Larger:
 			speed = randf_range(20.0,100.0)
 			sprite.texture = preload("res://PNG/Sprites/Meteors/spaceMeteors_001.png")
-			collshape.set_deferred("shape", preload("res://resources/larger_asteroid.tres"))
+			collshape.set_deferred("shape", preload("res://resources/large_ast.tres"))
 		AsteroidSize.Large:
-			speed = randf_range(50.0,100.0)
+			speed = randf_range(100.0,150.0)
 			sprite.texture = preload("res://PNG/Default/meteor_detailedLarge.png")
 			collshape.set_deferred("shape", preload("res://resources/large_asteroid.tres"))
 		AsteroidSize.Small:
@@ -47,7 +45,4 @@ func _physics_process(delta: float) -> void:
 
 func explode():
 	emit_signal("exploded", global_position, size)
-	queue_free()
-
-func _area_entered():
 	queue_free()

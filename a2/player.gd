@@ -39,7 +39,7 @@ func _process(delta: float) -> void:
 		laser_cd_left -= delta
 	
 	if Input.is_key_pressed(KEY_SPACE):
-		$AudioStreamPlayer2D.play()
+		$LaserSound.play()
 
 func screen_wrap():
 	position.x = wrapf(position.x, 0, screen_size.x)

@@ -1,4 +1,4 @@
-extends CharacterBody2D
+extends Area2D
 class_name Laser
 
 @export var speed := 300 
@@ -13,12 +13,11 @@ func _physics_process(delta):
 	
 	if lifetime <=0:
 		queue_free()
-	
-	move_and_slide()
-	
-	
-func area_entered(area):
+
+
+func _on_area_entered(area):
 	if area is Asteroid:
 		var asteroid = area
 		asteroid.explode()
+		$AsteroidExplode.play()
 		queue_free()

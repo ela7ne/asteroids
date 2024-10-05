@@ -8,10 +8,14 @@ var asteroid_scene = preload("res://asteroid.tscn")
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	asteroids = $Asteroids
-	asteroids.connect("exploded", asteroid_explode)
+	
+	for asteroid in asteroids.get_children():
+		asteroids.connect("exploded", asteroid_explode)
 
 
 func asteroid_explode(pos, size):
+	$AsteroidExplode.play()
+	
 	for i in range(2):
 		match size:
 			Asteroid.AsteroidSize.Larger:
